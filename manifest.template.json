@@ -1,0 +1,15 @@
+{
+  "name": "OwlTracker+",
+  "version": "0.10.0",
+  "manifest_version": 1,
+  "description": "Resource tracker, dice roller and formula-based damage automation.",
+  "icon": "__BASE__icon.svg",
+  "background_url": "__BASE__background.html",
+  "action": {
+    "title": "OwlTracker+",
+    "icon": "__BASE__icon.svg",
+    "popover": "__BASE__index.html",
+    "width": 400,
+    "height": 600
+  }
+}
