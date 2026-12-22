@@ -31,6 +31,8 @@ export interface ResourceConfig {
   version: 1;
   /** Draw status bars beside registered tokens on the map. */
   showMapBars: boolean;
+  /** The Token tab lists every token the viewer may see, not only the selected ones. */
+  panelShowsAll: boolean;
   resources: ResourceTemplate[];
 }
 
