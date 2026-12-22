@@ -106,6 +106,7 @@ export function defaultConfig(): ResourceConfig {
   return {
     version: 1,
     showMapBars: true,
+    panelShowsAll: false,
     resources: [
       builtin("health", "Health", RED, "bar", 10, 10),
       builtin("armor", "Armor", GREY, "number", 0, null),
@@ -175,12 +176,17 @@ export function parseConfig(raw: unknown): ResourceConfig {
   return {
     version: 1,
     showMapBars: (raw as { showMapBars?: unknown }).showMapBars !== false,
+    panelShowsAll: (raw as { panelShowsAll?: unknown }).panelShowsAll === true,
     resources: [...missing, ...resources].slice(0, MAX_RESOURCES),
   };
 }
 
 export function setShowMapBars(config: ResourceConfig, show: boolean): ResourceConfig {
   return { ...config, showMapBars: show };
+}
+
+export function setPanelShowsAll(config: ResourceConfig, all: boolean): ResourceConfig {
+  return { ...config, panelShowsAll: all };
 }
 
 export function canAddTemplate(config: ResourceConfig): boolean {
