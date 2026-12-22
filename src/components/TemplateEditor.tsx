@@ -5,6 +5,7 @@ import {
   canAddTemplate,
   createCustomTemplate,
   removeTemplate,
+  setPanelShowsAll,
   setShowMapBars,
   updateTemplate,
 } from "../features/resources/logic";
@@ -21,8 +22,8 @@ type Patch = Parameters<typeof updateTemplate>[2];
 
 /** DM only: the list of defaults offered when someone presses "+" on a token. */
 export function TemplateEditor() {
-  const resources = useResourceStore((s) => s.config.resources);
-  const showMapBars = useResourceStore((s) => s.config.showMapBars);
+  const config = useResourceStore((s) => s.config);
+  const { resources, showMapBars, panelShowsAll } = config;
   const [error, setError] = useState<string | null>(null);
 
   async function run(action: () => Promise<void>) {
@@ -53,14 +54,32 @@ export function TemplateEditor() {
 
   return (
     <div className="stack">
-      <label className="check">
-        <input
-          type="checkbox"
-          checked={showMapBars}
-          onChange={(e) => void run(() => commit((config) => setShowMapBars(config, e.target.checked)))}
-        />
-        {t.showMapBars}
-      </label>
+      <section className="card">
+        <h3>{t.displayTitle}</h3>
+        <div className="setting">
+          <span className="label">{t.displayMap}</span>
+          <div className="segmented" role="group" aria-label={t.displayMap}>
+            <button type="button" aria-pressed={showMapBars} onClick={() => void run(() => commit((c) => setShowMapBars(c, true)))}>
+              {t.mapAlways}
+            </button>
+            <button type="button" aria-pressed={!showMapBars} onClick={() => void run(() => commit((c) => setShowMapBars(c, false)))}>
+              {t.mapHidden}
+            </button>
+          </div>
+        </div>
+        <div className="setting">
+          <span className="label">{t.displayPanel}</span>
+          <div className="segmented" role="group" aria-label={t.displayPanel}>
+            <button type="button" aria-pressed={!panelShowsAll} onClick={() => void run(() => commit((c) => setPanelShowsAll(c, false)))}>
+              {t.panelSelected}
+            </button>
+            <button type="button" aria-pressed={panelShowsAll} onClick={() => void run(() => commit((c) => setPanelShowsAll(c, true)))}>
+              {t.panelAll}
+            </button>
+          </div>
+        </div>
+        <p className="note">{t.displayHint}</p>
+      </section>
       <p className="note">{t.editorHint}</p>
       <p className="note warn">{t.hiddenWarning}</p>
 
@@ -68,7 +87,7 @@ export function TemplateEditor() {
         <PresetRow key={template.id} template={template} onUpdate={update} onRemove={remove} />
       ))}
 
-      <button type="button" className="primary" onClick={add} disabled={!canAddTemplate({ version: 1, showMapBars, resources })}>
+      <button type="button" className="primary" onClick={add} disabled={!canAddTemplate(config)}>
         {t.addPreset}
       </button>
       {error && <p className="note warn">{error}</p>}
