@@ -242,7 +242,15 @@ export const t = {
   sceneEnemiesNote: "ศัตรูและกลุ่มของซีนอื่นจะแสดงเมื่อเปิดซีนนั้น",
 
   // preset editor (DM)
-  showMapBars: "แสดงแถบสถานะบนแผนที่ข้าง token",
+  displayTitle: "การแสดงสเตตัส",
+  displayMap: "บนแผนที่",
+  mapAlways: "แสดงตลอด",
+  mapHidden: "ซ่อน",
+  displayPanel: "แผง Token",
+  panelSelected: "เฉพาะที่เลือก",
+  panelAll: "ทุกตัวตลอด",
+  displayHint: "มีผลกับทุกคนในห้อง ผู้เล่นยังเห็นเฉพาะค่าที่มีสิทธิ์ดู ถ้าซ่อนบนแผนที่ ให้กดเลือก token แล้วดูค่าในแผง",
+  noTokensYet: "ยังไม่มี token ที่ดูค่าได้ในซีนนี้",
   editorHint:
     "ค่าเริ่มต้นคือรายการที่ผู้เล่นและ DM เลือกเพิ่มให้ token ได้เมื่อกด + แก้ที่นี่จะไม่ทับค่าที่ token มีอยู่แล้ว",
   hiddenWarning:
