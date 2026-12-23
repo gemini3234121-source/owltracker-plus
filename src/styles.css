@@ -403,3 +403,10 @@ body.dice-overlay-page { background: transparent !important; }
 .dice-overlay { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; width: 100vw; height: 100vh; padding: 0 0 4px; box-sizing: border-box; cursor: pointer; }
 .dice-overlay .tray-frame { flex: none; padding: 8px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(0, 0, 0, 0.5), inset 0 2px 3px rgba(255, 255, 255, 0.12); }
 .overlay-label { max-width: 100%; padding: 4px 14px; border-radius: 999px; background: rgba(40, 42, 58, 0.92); color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
+
+/* ---- favorites ---- */
+.te-head, .group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.te-head .te-name { min-width: 0; }
+.group-title, .group-head h2 { margin: 0; }
+button.step.fav { flex: none; font-size: 18px; line-height: 1; }
+button.step.ghost.fav[aria-pressed="true"] { color: #ffd34d; }

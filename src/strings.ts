@@ -272,4 +272,10 @@ export const t = {
   noSelection: "ยังไม่ได้เลือก token",
   selected: (n: number) => `เลือกอยู่ ${n} token`,
   sceneWarning: "เปิดซีนก่อนจึงจะทดสอบได้",
+  favoritesTitle: "รายการโปรด",
+  favoritesBelow: "ไว้ใต้ตัวที่เลือก",
+  favoriteAdd: "ติดดาว",
+  favoriteRemove: "เอาดาวออก",
+  selectedTitle: "ที่เลือกอยู่",
+  othersTitle: "token อื่น",
 } as const;

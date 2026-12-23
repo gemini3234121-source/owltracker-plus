@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { MAX_NAME_LENGTH, FACTIONS, PALETTE, type TokenOp } from "../features/resources/logic";
 import { canClaimToken, canEditToken, canSetActive, visibleResources } from "../features/resources/permissions";
 import type { ResourceType, TokenResource, TokenResources, TokenView } from "../features/resources/types";
@@ -29,6 +29,8 @@ interface Props {
   token: TokenView;
   /** Show the token's name on top (the popover does; the token menu does not). */
   showName?: boolean;
+  /** A control shown beside the name (the popover's favorite star). */
+  headerAction?: ReactNode;
 }
 
 /**
@@ -37,7 +39,7 @@ interface Props {
  * one value, and (DM only) the token's settings. Used by both the popover and the token's
  * right-click menu.
  */
-export function TokenEditor({ token, showName = false }: Props) {
+export function TokenEditor({ token, showName = false, headerAction }: Props) {
   const role = useAppStore((s) => s.role);
   const playerId = useAppStore((s) => s.playerId);
   const gmOnline = useAppStore((s) => s.gmOnline);
@@ -50,7 +52,12 @@ export function TokenEditor({ token, showName = false }: Props) {
   const data = token.data;
   const back = () => setView({ kind: "list" });
 
-  const title = showName ? <h3 className="te-name">{token.name || t.unnamed}</h3> : null;
+  const title = showName ? (
+    <div className="te-head">
+      <h3 className="te-name">{token.name || t.unnamed}</h3>
+      {data && headerAction}
+    </div>
+  ) : null;
   const warnings = (
     <>
       {role === "PLAYER" && !gmOnline && <p className="note warn">{t.noGmWarning}</p>}
