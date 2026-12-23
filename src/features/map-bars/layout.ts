@@ -41,14 +41,14 @@ export type Primitive =
   | { kind: "text"; x: number; y: number; width: number; height: number; text: string; fontSize: number };
 
 // Sizes as a fraction of one grid cell, so everything scales with the map.
-const BAR_HEIGHT = 0.17;
-const GAP = 0.035;
-const BADGE = 0.21;
+const BAR_HEIGHT = 0.12;
+const GAP = 0.03;
+const BADGE = 0.18;
 /** Space between the bottom of a badge and the token's bottom edge, so badges never touch the bars below. */
 const BADGE_LIFT = 0.03;
-const BAR_WIDTH_OF_TOKEN = 0.9;
+/** How far a bar sticks out past each side of the token. */
+const BAR_OVERHANG = 0.07;
 const MIN_BAR_WIDTH = 0.7;
-const MAX_BAR_WIDTH = 3;
 
 /** Font size of a badge's text as a fraction of the badge, smaller for longer numbers (e.g. 12.75). */
 export function badgeFontFactor(length: number): number {
@@ -63,7 +63,7 @@ const TRACK_COLOR = "#12141c";
 /**
  * Lays out the status display for one token:
  *  - bars become rounded bars stacked under the token ("12/12")
- *  - numbers and counters become small round badges along the token's lower right edge
+ *  - numbers and counters become small round badges centred along the token's lower edge
  *  - checkboxes become small rounded squares in the same row (ticked: filled with a check mark,
  *    not ticked: a dark square with a thin outline)
  * A bar whose value is above its maximum is drawn full with a white outline (overheal).
@@ -73,7 +73,7 @@ export function layoutBars(box: Box, dpi: number, resources: readonly TokenResou
   const barHeight = dpi * BAR_HEIGHT;
   const gap = dpi * GAP;
   const badge = dpi * BADGE;
-  const barWidth = Math.min(dpi * MAX_BAR_WIDTH, Math.max(dpi * MIN_BAR_WIDTH, box.width * BAR_WIDTH_OF_TOKEN));
+  const barWidth = Math.max(dpi * MIN_BAR_WIDTH, box.width + 2 * dpi * BAR_OVERHANG);
   const left = (box.min.x + box.max.x) / 2 - barWidth / 2;
 
   const shapes: Primitive[] = [];
@@ -104,13 +104,14 @@ export function layoutBars(box: Box, dpi: number, resources: readonly TokenResou
       width: barWidth,
       height: barHeight,
       text: `${resource.current}/${max}`,
-      fontSize: barHeight * 0.74,
+      fontSize: barHeight * 0.9,
     });
     y += barHeight + gap;
   }
 
   const badges = resources.filter((r) => r.type !== "bar");
-  const startX = box.max.x - (badges.length * badge + Math.max(0, badges.length - 1) * gap);
+  const rowWidth = badges.length * badge + Math.max(0, badges.length - 1) * gap;
+  const startX = (box.min.x + box.max.x - rowWidth) / 2;
   badges.forEach((resource, i) => {
     const x = startX + i * (badge + gap);
     const top = box.max.y - badge - dpi * BADGE_LIFT;

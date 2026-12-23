@@ -33,7 +33,7 @@ describe("layoutBars", () => {
     const pills = prims.filter((p) => p.kind === "pill");
     expect(pills.every((p) => p.y > box.max.y)).toBe(true);
     const fill = pills.find((p) => p.kind === "pill" && p.color === "#e5534b");
-    expect(fill?.kind === "pill" && fill.width).toBeCloseTo(45); // half of the 90 wide bar
+    expect(fill?.kind === "pill" && fill.width).toBeCloseTo(57); // half of the 114 wide bar
   });
 
   it("is smaller than one grid cell tall, so it does not cover the map", () => {
@@ -47,7 +47,7 @@ describe("layoutBars", () => {
     expect(texts(prims)).toEqual(["0/12"]);
   });
 
-  it("shows counters as badges left to right, ending at the token's right edge", () => {
+  it("shows counters as badges left to right, centred on the token", () => {
     const prims = layoutBars(box, DPI, [
       res({ type: "counter", current: 3 }),
       res({ id: "r-2", type: "counter", current: 7, color: "#5b8def" }),
@@ -55,7 +55,7 @@ describe("layoutBars", () => {
     const circles = prims.filter((p) => p.kind === "circle");
     expect(circles).toHaveLength(2);
     expect(circles[0]?.x).toBeLessThan(circles[1]?.x ?? 0);
-    expect(circles[1]?.kind === "circle" && circles[1].x + circles[1].diameter).toBeCloseTo(box.max.x);
+    expect(circles[1]?.kind === "circle" && (circles[0]?.x ?? 0) + circles[1].x + circles[1].diameter).toBeCloseTo(box.min.x + box.max.x);
     expect(texts(prims)).toEqual(["3", "7"]);
   });
 
@@ -81,7 +81,7 @@ describe("layoutBars", () => {
   it("draws an overhealed bar full, with a white outline, and shows the real numbers", () => {
     const prims = layoutBars(box, DPI, [res({ type: "bar", current: 15, max: 10 })]);
     const fill = prims.filter((p) => p.kind === "pill").at(-1);
-    expect(fill?.kind === "pill" && fill.width).toBeCloseTo(90);
+    expect(fill?.kind === "pill" && fill.width).toBeCloseTo(114);
     expect(fill?.kind === "pill" && fill.ring?.color).toBe("#ffffff");
     expect(texts(prims)).toEqual(["15/10"]);
     const normal = layoutBars(box, DPI, [res({ type: "bar", current: 10, max: 10 })]).filter((p) => p.kind === "pill").at(-1);
@@ -123,6 +123,6 @@ describe("layoutBars", () => {
     const narrow = layoutBars({ ...box, max: { x: 10, y: 10 }, width: 10 }, DPI, entry)[0];
     const wide = layoutBars({ min: { x: 0, y: 0 }, max: { x: 900, y: 900 }, width: 900 }, DPI, entry)[0];
     expect(narrow?.kind === "pill" && narrow.width).toBe(70);
-    expect(wide?.kind === "pill" && wide.width).toBe(300);
+    expect(wide?.kind === "pill" && wide.width).toBeCloseTo(914);
   });
 });
