@@ -36,3 +36,29 @@ export function hexToHue(hex: string): number {
   else hue = (r - g) / delta + 4;
   return Math.round(((hue * 60) % 360 + 360) % 360);
 }
+
+/** h: 0-360, s and v: 0-1. */
+export interface Hsv { h: number; s: number; v: number }
+
+export function hexToRgb(hex: string): [number, number, number] {
+  const part = (i: number) => parseInt(hex.slice(i, i + 2), 16) || 0;
+  return [part(1), part(3), part(5)];
+}
+
+export const rgbToHex = (rgb: readonly number[]): string =>
+  `#${rgb.map((n) => Math.round(Math.min(255, Math.max(0, n))).toString(16).padStart(2, "0")).join("")}`;
+
+export function hsvToHex({ h, s, v }: Hsv): string {
+  const channel = (n: number) => {
+    const k = (n + h / 60) % 6;
+    return 255 * v * (1 - s * Math.max(0, Math.min(k, 4 - k, 1)));
+  };
+  return rgbToHex([channel(5), channel(3), channel(1)]);
+}
+
+export function hexToHsv(hex: string): Hsv {
+  const rgb = hexToRgb(hex);
+  const max = Math.max(...rgb);
+  const delta = max - Math.min(...rgb);
+  return { h: hexToHue(hex), s: max ? delta / max : 0, v: max / 255 };
+}
