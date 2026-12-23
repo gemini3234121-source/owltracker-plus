@@ -63,7 +63,7 @@ const TRACK_COLOR = "#12141c";
 /**
  * Lays out the status display for one token:
  *  - bars become rounded bars stacked under the token ("12/12")
- *  - numbers and counters become small round badges centred along the token's lower edge
+ *  - numbers and counters become small round badges along the token's lower right edge
  *  - checkboxes become small rounded squares in the same row (ticked: filled with a check mark,
  *    not ticked: a dark square with a thin outline)
  * A bar whose value is above its maximum is drawn full with a white outline (overheal).
@@ -110,8 +110,7 @@ export function layoutBars(box: Box, dpi: number, resources: readonly TokenResou
   }
 
   const badges = resources.filter((r) => r.type !== "bar");
-  const rowWidth = badges.length * badge + Math.max(0, badges.length - 1) * gap;
-  const startX = (box.min.x + box.max.x - rowWidth) / 2;
+  const startX = box.max.x - (badges.length * badge + Math.max(0, badges.length - 1) * gap);
   badges.forEach((resource, i) => {
     const x = startX + i * (badge + gap);
     const top = box.max.y - badge - dpi * BADGE_LIFT;

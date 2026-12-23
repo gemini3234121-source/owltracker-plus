@@ -47,7 +47,7 @@ describe("layoutBars", () => {
     expect(texts(prims)).toEqual(["0/12"]);
   });
 
-  it("shows counters as badges left to right, centred on the token", () => {
+  it("shows counters as badges left to right, ending at the token's right edge", () => {
     const prims = layoutBars(box, DPI, [
       res({ type: "counter", current: 3 }),
       res({ id: "r-2", type: "counter", current: 7, color: "#5b8def" }),
@@ -55,7 +55,7 @@ describe("layoutBars", () => {
     const circles = prims.filter((p) => p.kind === "circle");
     expect(circles).toHaveLength(2);
     expect(circles[0]?.x).toBeLessThan(circles[1]?.x ?? 0);
-    expect(circles[1]?.kind === "circle" && (circles[0]?.x ?? 0) + circles[1].x + circles[1].diameter).toBeCloseTo(box.min.x + box.max.x);
+    expect(circles[1]?.kind === "circle" && circles[1].x + circles[1].diameter).toBeCloseTo(box.max.x);
     expect(texts(prims)).toEqual(["3", "7"]);
   });
 
